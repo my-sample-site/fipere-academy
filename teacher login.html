@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Login - Fipere Academy</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#0070E0',
+              sky: '#38BDF8',
+              light: '#EBF5FF',
+              dark: '#0F172A',
+              muted: '#64748B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+  <!-- RESPONSIVE FULL SCREEN BACKGROUND IMAGE -->
+  <div class="fixed inset-0 z-0 bg-slate-900">
+    <img 
+      src="Images/teacher login img.png" 
+      alt="Fipere Academy Teachers"
+      class="w-full h-full object-cover object-center transition-all duration-300"
+    />
+    <!-- Dark overlay for background contrast -->
+    <div class="absolute inset-0 bg-slate-900/50 backdrop-[2px]"></div>
+  </div>
+
+  <!-- MAIN WRAPPER -->
+  <main class="relative z-10 flex-1 flex flex-col justify-center items-center p-4 max-w-[1440px] w-full mx-auto my-auto min-h-[calc(100vh-80px)]">
+    
+    <!-- CENTERED SOLID WHITE COMPACT TEACHER LOGIN CARD -->
+    <div class="w-full max-w-[360px] bg-whitee p-5 sm:p-6 rounded-2xl shadow-2xl border border-slate-100 my-auto" style="background-color: #E0F2FE;">
+      
+      <!-- Icon & Title -->
+      <div class="text-center mb-5">
+        <div class=" text-brand-blue rounded-full flex items-center justify-center mx-auto mb-2.5 text-lg ">
+          <!-- <i class="fa-solid fa-user-tie"></i> -->
+        </div>
+        <h2 class="text-xl font-black text-slate-900 tracking-tight">Staff Login</h2>
+        <p class="text-[11px] text-slate-500 mt-0.5 font-medium">Access staff tools & classroom portal</p>
+      </div>
+
+      <!-- Login Form -->
+      <form class="space-y-3.5" onsubmit="event.preventDefault();">
+        
+        <!-- Staff ID / Email Input -->
+        <div>
+          <label class="block text-[15px] font-bold text-slate-700 mb-1">Staff ID / Email</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+              <i class="fa-solid fa-id-badge text-xs"></i>
+            </span>
+            <input 
+              type="text" 
+              required
+              placeholder="Enter Staff ID or school email" 
+              class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-blue focus:bg-white focus:ring-2 focus:ring-brand-blue/20 transition-all font-medium"
+            />
+          </div>
+        </div>
+
+        <!-- Password Input -->
+        <div>
+          <label class="block text-[15px] font-bold text-slate-700 mb-1">Password</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+              <i class="fa-solid fa-lock text-xs"></i>
+            </span>
+            <input 
+              id="password-field"
+              type="password" 
+              required
+              placeholder="Enter your password" 
+              class="w-full pl-9 pr-9 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-blue focus:bg-white focus:ring-2 focus:ring-brand-blue/20 transition-all font-medium"
+            />
+            <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600">
+              <i id="toggle-icon" class="fa-regular fa-eye text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="flex items-center justify-between text-xs pt-0.5">
+          <label class="flex items-center gap-1.5 cursor-pointer select-none">
+            <input type="checkbox" class="w-3.5 h-3.5 rounded border-slate-300 text-brand-blue focus:ring-brand-blue">
+            <span class="text-slate-600 text-[11px] font-medium">Remember me</span>
+          </label>
+          <a href="#" class="text-brand-blue hover:underline text-[11px] font-bold">Forgot Password?</a>
+        </div>
+
+        <!-- Login Submit Button -->
+        <button 
+          type="submit" 
+          class="w-full bg-brand-blue hover:bg-blue-600 text-white font-bold py-2.5 rounded-lg transition-all shadow-md shadow-brand-blue/20 active:scale-[0.98] flex items-center justify-center gap-2 text-xs mt-1"
+        >
+           <i class="fa-solid fa-right-to-bracket text-xs"></i>
+          <span>Sign In to Staff Portal</span>
+        </button> 
+
+        <!-- Divider -->
+        <!-- <div class="relative my-3">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-slate-200"></div>
+          </div>
+          <div class="relative flex justify-center text-[10px] uppercase font-bold">
+            <span class="bg-white px-2.5 text-slate-400">or</span>
+          </div>
+        </div> -->
+
+        <!-- Student Portal Switch -->
+        <!-- <a 
+          href="student login.html" 
+          class="w-full border border-slate-200 hover:border-brand-blue/40 text-slate-700 hover:text-brand-blue bg-slate-50 hover:bg-brand-light/50 font-semibold py-2 rounded-lg transition-all flex items-center justify-center gap-2 text-[11px] text-center"
+        >
+          <i class="fa-solid fa-user-graduate text-xs"></i>
+          <span>Switch to Student Login</span>
+        </a> -->
+
+      </form>
+
+      <!-- ICT Support Link -->
+      <p class="text-center text-[10px] text-slate-500 font-medium mt-4">
+        Need assistance? Contact <a href="#" class="text-brand-blue font-semibold hover:underline">ICT Support</a>
+      </p>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER BAR -->
+  <footer class="relative z-10 bg-brand-blue text-white py-2.5 text-xs shadow-inner">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-center sm:text-left">
+      <span>© 2024 Fipere Academy. All Rights Reserved.</span>
+      <div class="flex gap-4">
+        <a href="#" class="hover:underline opacity-90">Privacy Policy</a>
+        <span>|</span>
+        <a href="#" class="hover:underline opacity-90">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT FOR PASSWORD TOGGLE -->
+  <script>
+    function togglePasswordVisibility() {
+      const passwordField = document.getElementById('password-field');
+      const toggleIcon = document.getElementById('toggle-icon');
+
+      if (passwordField.type === 'password') {
+        passwordField.type = 'text';
+        toggleIcon.classList.remove('fa-eye');
+        toggleIcon.classList.add('fa-eye-slash');
+      } else {
+        passwordField.type = 'password';
+        toggleIcon.classList.remove('fa-eye-slash');
+        toggleIcon.classList.add('fa-eye');
+      }
+    }
+  </script>
+
+</body>
+</html>

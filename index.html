@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fipere Academy - Excellence • Integrity • Service</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- AOS (Animate On Scroll) CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- Custom Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#0284C7',
+              sky: '#38BDF8',
+              light: '#E0F2FE',
+              bg: '#F8FAFC',
+              dark: '#0F172A',
+              muted: '#64748B',
+              amber: '#F59E0B'
+            }
+          },
+          animation: {
+            'float': 'float 4s ease-in-out infinite',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Animated Link Underline */
+    .animated-nav-link {
+      position: relative;
+    }
+    .animated-nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #0284C7;
+      transition: width 0.3s ease-in-out;
+      border-radius: 2px;
+    }
+    .animated-nav-link:hover::after {
+      width: 100%;
+    }
+    
+    /* Glassmorphism Effect */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    
+    /* Hero Grid Background */
+    .bg-grid-pattern {
+      background-image: radial-gradient(#0284c7 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+      opacity: 0.08;
+    }
+
+    /* About Section*/
+
+    @keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.08); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+  </style>
+</head>
+<body class="bg-brand-bg text-brand-dark font-sans antialiased flex flex-col min-h-screen overflow-x-hidden">
+
+  <!-- ================= FLOATING TRANSPARENT NAV BAR ================= -->
+  <div class="fixed top-4 left-0 right-0 z-50 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto" data-aos="fade-down" data-aos-duration="1000">
+    <header id="main-header" class="bg-white/40 backdrop-blur-md border border-white/60 shadow-lg shadow-slate-900/5 rounded-full px-4 sm:px-6 py-3 transition-all duration-300">
+      <div class="flex items-center justify-between">
+        
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 border-2 border-brand-blue rounded-full flex items-center justify-center text-brand-blue font-bold shadow-md shadow-brand-blue/10 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-graduation-cap text-base sm:text-lg"></i>
+          </div>
+          <div>
+            <h1 class="font-black text-sm sm:text-base text-brand-blue tracking-tight leading-none group-hover:text-brand-sky transition-colors">FIPERE ACADEMY</h1>
+            <span class="text-[8px] sm:text-[9px] text-brand-muted font-extrabold tracking-widest uppercase block mt-0.5">Excellence • Integrity • Service</span>
+          </div>
+        </a>
+
+        <!-- Desktop Floating Nav Menu -->
+        <nav class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-xs font-bold text-slate-700 uppercase tracking-wider">
+          <a href="#" class="text-brand-blue animated-nav-link">Home</a>
+
+          <a href="#about" class="hover:text-brand-blue transition-colors animated-nav-link">About Us</a>
+          
+          <div class="relative group cursor-pointer flex items-center gap-1 hover:text-brand-blue transition-colors py-1 animated-nav-link">
+            <span>Academics</span>
+            <i class="fa-solid fa-chevron-down text-[9px] group-hover:rotate-180 transition-transform"></i>
+          </div>
+          
+          <div class="relative group cursor-pointer flex items-center gap-1 hover:text-brand-blue transition-colors py-1 animated-nav-link">
+            <span>Admissions</span>
+            <i class="fa-solid fa-chevron-down text-[9px] group-hover:rotate-180 transition-transform"></i>
+          </div>
+          
+          <div class="relative group cursor-pointer flex items-center gap-1 hover:text-brand-blue transition-colors py-1 animated-nav-link">
+            <span>Student Life</span>
+            <i class="fa-solid fa-chevron-down text-[9px] group-hover:rotate-180 transition-transform"></i>
+          </div>
+          
+          <a href="#news" class="hover:text-brand-blue transition-colors animated-nav-link">News & Events</a>
+          <a href="#contact" class="hover:text-brand-blue transition-colors animated-nav-link">Contact Us</a>
+        </nav>
+
+        <!-- Portal Dropdown & Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          
+          <!-- Portal Dropdown (Desktop & Tablet) -->
+          <div class="relative group hidden sm:block">
+            <button class="bg-brand-blue hover:bg-sky-700 text-white font-semibold text-xs px-4 sm:px-5 py-2.5 rounded-full transition-all shadow-md shadow-brand-blue/30 hover:shadow-brand-blue/50 hover:scale-105 active:scale-95 flex items-center gap-2">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-200 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+              </span>
+              <i class="fa-solid fa-user text-[10px]"></i>
+              <span>Portal Login</span>
+              <i class="fa-solid fa-chevron-down text-[9px] group-hover:rotate-180 transition-transform"></i>
+            </button>
+
+            <!-- Dropdown Options Menu -->
+            <div class="absolute right-0 mt-2 w-48 bg-white/95 backdrop-blur-xl border border-slate-100 rounded-2xl shadow-xl shadow-slate-900/10 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform origin-top-right group-hover:translate-y-1 z-50">
+              
+              <a href="admin login.html" class="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-brand-light/60 hover:text-brand-blue transition-colors">
+                <div class="w-7 h-7 rounded-lg bg-sky-100 text-brand-blue flex items-center justify-center text-xs">
+                  <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <span>Admin Login</span>
+              </a>
+
+              <a href="student login.html" class="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-brand-light/60 hover:text-brand-blue transition-colors">
+                <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs">
+                  <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <span>Student Login</span>
+              </a>
+
+              <a href="teacher login.html" class="flex items-center gap-3 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-brand-light/60 hover:text-brand-blue transition-colors">
+                <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center text-xs">
+                  <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <span>Teacher Login</span>
+              </a>
+
+            </div>
+          </div>
+
+          <!-- Mobile Nav Hamburger Toggle -->
+          <button id="mobile-menu-btn" class="lg:hidden text-slate-700 text-xl focus:outline-none hover:text-brand-blue p-1.5 rounded-lg hover:bg-slate-100/50 transition-colors">
+            <i class="fa-solid fa-bars-staggered"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-lg border-t border-slate-200/60 mt-3 pt-4 pb-3 px-3 space-y-3 text-xs font-bold uppercase tracking-wider rounded-2xl transition-all">
+        <a href="#" class="block text-brand-blue py-1">Home</a>
+        <a href="#about" class="block text-slate-700 hover:text-brand-blue py-1">About Us</a>
+        <a href="#" class="block text-slate-700 hover:text-brand-blue py-1">Academics</a>
+        <a href="#" class="block text-slate-700 hover:text-brand-blue py-1">Admissions</a>
+        <a href="#" class="block text-slate-700 hover:text-brand-blue py-1">Student Life</a>
+        <a href="#news" class="block text-slate-700 hover:text-brand-blue py-1">News & Events</a>
+        <a href="#contact" class="block text-slate-700 hover:text-brand-blue py-1">Contact Us</a>
+        
+        <!-- Mobile Portal Links -->
+        <div class="pt-3 border-t border-slate-100 space-y-2 capitalize">
+          <span class="text-[10px] text-brand-muted uppercase font-black tracking-widest block px-1">Portals</span>
+          <a href="admin login.html" class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 text-slate-700 hover:text-brand-blue"><i class="fa-solid fa-user-shield text-brand-blue"></i> Admin Portal</a>
+          <a href="student login.html" class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 text-slate-700 hover:text-brand-blue"><i class="fa-solid fa-user-graduate text-emerald-600"></i> Student Portal</a>
+          <a href="teacher login.html" class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 text-slate-700 hover:text-brand-blue"><i class="fa-solid fa-chalkboard-user text-amber-600"></i> Teacher Portal</a>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- ================= HERO SECTION ================= -->
+<section class="relative bg-gradient-to-br from-brand-light/60 via-sky-50/50 to-white pt-28 sm:pt-36 pb-20 sm:pb-28 overflow-hidden">
+  <!-- Grid Overlay -->
+  <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12 relative z-10">
+    
+    <!-- Hero Left Column -->
+    <div class="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left px-4 sm:px-0" data-aos="fade-right" data-aos-duration="1000">
+      <div class="inline-flex items-center gap-2 bg-brand-blue/10 text-brand-blue border border-brand-blue/20 font-semibold text-xs px-3.5 py-1.5 rounded-full shadow-sm">
+        <i class="fa-solid fa-sparkles text-brand-sky"></i>
+        <span>Welcome to Fipere Academy</span>
+      </div>
+      
+      <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black text-brand-dark leading-[1.15] tracking-tight">
+        Nurturing Minds.<br />
+        Shaping the <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-sky">Future.</span>
+      </h2>
+
+      <p class="text-brand-muted text-sm sm:text-base lg:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+        We provide a safe, supportive, and stimulating environment where students are empowered to achieve academic excellence and grow into responsible global citizens.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2 sm:pt-4">
+        <a href="#about" class="bg-brand-blue hover:bg-sky-700 text-white font-semibold px-6 sm:px-7 py-3 sm:py-3.5 rounded-full shadow-lg shadow-brand-blue/30 hover:shadow-brand-blue/50 transition-all hover:-translate-y-1 flex items-center gap-2 text-xs sm:text-sm group">
+          Learn More 
+          <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+        </a>
+        <button onclick="openApplyModal()" class="bg-white/80 hover:bg-white border-2 border-brand-blue text-brand-blue font-semibold px-6 sm:px-7 py-3 sm:py-3.5 rounded-full shadow-sm transition-all hover:-translate-y-1 flex items-center gap-2 text-xs sm:text-sm backdrop-blur-sm">
+          <i class="fa-regular fa-paper-plane"></i> Apply Now
+        </button>
+      </div>
+    </div>
+
+    <!-- Hero Right Image Section -->
+    <div class="lg:col-span-6 relative flex justify-center mt-6 lg:mt-0" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+      <div class="relative w-full">
+        
+        <!-- Animated Background Blobs -->
+        <div class="absolute -top-6 -left-6 w-48 sm:w-72 h-48 sm:h-72 bg-brand-sky/20 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
+        <div class="absolute -bottom-6 -right-6 w-48 sm:w-72 h-48 sm:h-72 bg-brand-blue/20 rounded-full blur-3xl -z-10 animate-pulse-slow"></div>
+
+        <!-- Main Students Image Frame (Flushed on Mobile) -->
+       <div class="relative w-full flex justify-center items-end group">
+  <img 
+    src="hero_img-removebg-preview.png" 
+    alt="Fipere Academy Students" 
+    class="w-full h-auto max-w-full max-h-[350px] sm:max-h-[450px] lg:max-h-[520px] object-contain drop-shadow-xl transform group-hover:scale-105 transition-transform duration-700 pointer-events-none"
+  />
+</div>
+
+        <!-- Floating Motto Badge -->
+        <div class="absolute top-4 sm:top-6 right-2 sm:-right-4 glass-card p-3 sm:p-4 rounded-2xl shadow-xl hidden sm:block max-w-[170px] animate-float border border-white">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="text-[10px] font-extrabold uppercase text-brand-muted tracking-wider">Our Core</span>
+          </div>
+          <p class="font-black text-xs text-brand-dark leading-snug">Excellence • Integrity • Service</p>
+        </div>
+
+        <!-- Floating Stats Badge -->
+        <div class="absolute -bottom-5 sm:-bottom-6 left-2 sm:-left-4 glass-card px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl shadow-xl flex items-center gap-3 border border-white">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-brand-blue text-white flex items-center justify-center font-bold text-xs sm:text-base">
+            <i class="fa-solid fa-award"></i>
+          </div>
+          <div>
+            <p class="font-black text-xs sm:text-sm text-brand-dark">100% Pass Rate</p>
+            <p class="text-[10px] sm:text-[11px] text-brand-muted">National Examinations</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom Curved Wave Divider -->
+  <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none z-0">
+    <svg class="relative block w-full h-8 sm:h-12 text-brand-bg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path d="M0,0 C150,90 350,-40 500,65 C650,170 900,10 1200,40 L1200,120 L0,120 Z" fill="currentColor"></path>
+    </svg>
+  </div>
+</section>
+
+<!-- ================= ABOUT SECTION ================= -->
+<section id="about" class="relative py-12 sm:py-20 lg:py-24 bg-whitee overflow-hidden" style="background-color: #10B981;">
+  
+  <!-- Ambient Animated Background Glows -->
+  <div class="absolute top-1/4 -left-20 w-72 h-72 bg-brand-sky/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow"></div>
+  <div class="absolute bottom-10 -right-20 w-80 h-80 bg-brand-blue/20 rounded-full blur-3xl pointer-events-none animate-pulse-glow"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      
+      <!-- LEFT COLUMN: Image & Floating Animated Badges -->
+      <div class="lg:col-span-6 relative" data-aos="fade-right" data-aos-duration="1000" data-aos-once="false">
+        
+        <!-- Interactive Outer Glowing Frame -->
+        <div class="absolute -inset-2 bg-gradient-to-tr from-brand-blue via-brand-sky to-brand-amber rounded-3xl opacity-20 blur-xl transition-all duration-700 group-hover:opacity-60 group-hover:blur-2xl"></div>
+        
+        <!-- Main Image Container with Dynamic Hover Scales -->
+        <div class="relative rounded-2xl sm:rounded-3xl overflow-hidden  shadow-2xl group transition-all duration-500 hover:shadow-brand-blue/20 hover:-translate-y-2">
+          <img 
+            src="hero_img-removebg-preview.png" 
+            alt="Students in Classroom" 
+            class="w-full h-[280px] sm:h-[400px] lg:h-[480px] object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/50 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity duration-500"></div>
+        </div>
+
+        <!-- Floating Glassmorphism Badge 1 (Top Right) -->
+        <div class="absolute -top-4 -right-2 sm:-right-4 bg-white/90 backdrop-blur-md p-3 sm:p-4 rounded-2xl shadow-xl border border-white max-w-[150px] sm:max-w-[190px] animate-float-slow transition-transform duration-300 hover:scale-110 hover:rotate-2 hover:bg-white cursor-pointer z-20" data-aos="zoom-in" data-aos-delay="300" data-aos-once="false">
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-light text-brand-blue flex items-center justify-center font-bold text-base sm:text-lg shrink-0 shadow-inner">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+              <p class="font-black text-xs sm:text-sm text-brand-dark leading-tight">15+ Years</p>
+              <p class="text-[9px] sm:text-xs text-brand-muted">Excellence</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Glassmorphism Badge 2 (Bottom Left) -->
+        <div class="absolute -bottom-4 -left-2 sm:-left-4 bg-white/90 backdrop-blur-md px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-2xl shadow-xl border border-white flex items-center gap-2.5 sm:gap-3 animate-float-slow transition-transform duration-300 hover:scale-110 hover:-rotate-2 hover:bg-white cursor-pointer z-20" data-aos="zoom-in" data-aos-delay="500" data-aos-once="false" style="animation-delay: -2s;">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-sm sm:text-base shrink-0 shadow-inner">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div>
+            <p class="font-extrabold text-xs text-brand-dark leading-tight">Safe Campus</p>
+            <p class="text-[9px] sm:text-[10px] text-brand-muted">24/7 Monitored</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: Text & Interactive Animated Feature Cards -->
+      <div class="lg:col-span-6 space-y-5 sm:space-y-6 text-left" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200" data-aos-once="false">
+        
+        <!-- Animated Pill Badge -->
+        <div class="inline-flex items-center gap-2 bg-brand-light text-brand-blue border border-brand-blue/20 font-semibold text-xs px-3.5 py-1.5 rounded-full shadow-sm transition-transform duration-300 hover:scale-105">
+          <i class="fa-solid fa-school text-brand-sky animate-bounce"></i>
+          <span>About Fipere Academy</span>
+        </div>
+
+        <!-- Section Heading -->
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-brand-dark leading-tight tracking-tight">
+          Empowering Every Student to <span class="text-transparent bg-clip-text bg-gradient-to-r to-brand-sky" style="background-color: beige;">Reach Their Potential.</span>
+        </h2>
+
+        <!-- Paragraph -->
+        <p class=" text-sm sm:text-base leading-relaxed" style="color: black;">
+          At Fipere Academy, we believe education goes beyond textbooks. We foster a creative and engaging learning environment where curiosity is celebrated, character is built, and leadership qualities are unlocked in every student.
+        </p>
+
+        <!-- Feature Cards (Grid on sm+) with Hover & Scroll Animations -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-2">
+          
+          <!-- Card 1 -->
+          <div class="group flex items-start gap-3 p-3.5 sm:p-4 rounded-2xl bg-slate-50 hover:bg-white transition-all duration-300 border border-slate-100 hover:border-brand-blue/30 hover:shadow-xl hover:shadow-brand-blue/5 hover:-translate-y-1.5 cursor-pointer" data-aos="fade-up" data-aos-delay="300" data-aos-once="false">
+            <div class="w-9 h-9 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center text-sm shrink-0 group-hover:bg-brand-blue group-hover:text-white group-hover:scale-110 transition-all duration-300">
+              <i class="fa-solid fa-microscope"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-xs sm:text-sm text-brand-dark group-hover:text-brand-blue transition-colors">Modern STEM Labs</h4>
+              <p class="text-[11px] text-brand-muted leading-tight mt-0.5">Hands-on practical learning tools.</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="group flex items-start gap-3 p-3.5 sm:p-4 rounded-2xl bg-slate-50 hover:bg-white transition-all duration-300 border border-slate-100 hover:border-brand-sky/30 hover:shadow-xl hover:shadow-brand-sky/5 hover:-translate-y-1.5 cursor-pointer" data-aos="fade-up" data-aos-delay="400" data-aos-once="false">
+            <div class="w-9 h-9 rounded-xl bg-brand-sky/10 text-brand-sky flex items-center justify-center text-sm shrink-0 group-hover:bg-brand-sky group-hover:text-white group-hover:scale-110 transition-all duration-300">
+              <i class="fa-solid fa-palette"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-xs sm:text-sm text-brand-dark group-hover:text-brand-sky transition-colors">Creative Arts</h4>
+              <p class="text-[11px] text-brand-muted leading-tight mt-0.5">Music, drama, and visual arts.</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="group flex items-start gap-3 p-3.5 sm:p-4 rounded-2xl bg-slate-50 hover:bg-white transition-all duration-300 border border-slate-100 hover:border-brand-amber/30 hover:shadow-xl hover:shadow-brand-amber/5 hover:-translate-y-1.5 cursor-pointer" data-aos="fade-up" data-aos-delay="500" data-aos-once="false">
+            <div class="w-9 h-9 rounded-xl bg-amber-50 text-brand-amber flex items-center justify-center text-sm shrink-0 group-hover:bg-brand-amber group-hover:text-white group-hover:scale-110 transition-all duration-300">
+              <i class="fa-solid fa-football"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-xs sm:text-sm text-brand-dark group-hover:text-brand-amber transition-colors">Sports & Fitness</h4>
+              <p class="text-[11px] text-brand-muted leading-tight mt-0.5">Comprehensive athletics program.</p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="group flex items-start gap-3 p-3.5 sm:p-4 rounded-2xl bg-slate-50 hover:bg-white transition-all duration-300 border border-slate-100 hover:border-emerald-500/30 hover:shadow-xl hover:shadow-emerald-500/5 hover:-translate-y-1.5 cursor-pointer" data-aos="fade-up" data-aos-delay="600" data-aos-once="false">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm shrink-0 group-hover:bg-emerald-600 group-hover:text-white group-hover:scale-110 transition-all duration-300">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-xs sm:text-sm text-brand-dark group-hover:text-emerald-600 transition-colors">Global Perspective</h4>
+              <p class="text-[11px] text-brand-muted leading-tight mt-0.5">Preparing future-ready leaders.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Call-to-Action Button with Hover Animations -->
+        <div class="pt-2 sm:pt-4" data-aos="zoom-in-up" data-aos-delay="700" data-aos-once="false">
+          <a href="#contact" class="inline-flex items-center gap-2 bg-brand-blue hover:bg-sky-700 text-white font-semibold px-7 py-3.5 rounded-full shadow-lg shadow-brand-blue/30 hover:shadow-brand-blue/50 transition-all duration-300 hover:-translate-y-1 hover:scale-105 text-xs sm:text-sm group">
+            <span>Discover Our Curriculum</span>
+            <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1.5 transition-transform duration-300"></i>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4-COLUMN FEATURE CARDS ================= -->
+<section class="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8 mt-0 sm:-mt-12 relative z-20 mb-0 sm:mb-20">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 sm:gap-6">
+    
+    <!-- Card 1 -->
+    <div class="bg-white p-5 sm:p-6 rounded-none sm:rounded-2xl shadow-none sm:shadow-md border-b sm:border border-slate-100 text-center hover:-translate-y-1.5 hover:shadow-xl hover:border-brand-sky/40 transition-all duration-300 group" data-aos="fade-up" data-aos-delay="100">
+      <div class="w-12 h-12 sm:w-14 sm:h-14 bg-brand-light text-brand-blue rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4 text-xl sm:text-2xl group-hover:bg-brand-blue group-hover:text-white transition-colors duration-300">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <h3 class="font-bold text-brand-dark text-sm sm:text-base mb-1.5 group-hover:text-brand-blue transition-colors">Quality Education</h3>
+      <p class="text-xs text-brand-muted leading-relaxed">Our curriculum is designed to inspire critical thinking, innovation, and creativity.</p>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="bg-white p-5 sm:p-6 rounded-none sm:rounded-2xl shadow-none sm:shadow-md border-b sm:border border-slate-100 text-center hover:-translate-y-1.5 hover:shadow-xl hover:border-brand-sky/40 transition-all duration-300 group" data-aos="fade-up" data-aos-delay="200">
+      <div class="w-12 h-12 sm:w-14 sm:h-14 bg-brand-light text-brand-blue rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4 text-xl sm:text-2xl group-hover:bg-brand-blue group-hover:text-white transition-colors duration-300">
+        <i class="fa-solid fa-user-group"></i>
+      </div>
+      <h3 class="font-bold text-brand-dark text-sm sm:text-base mb-1.5 group-hover:text-brand-blue transition-colors">Experienced Teachers</h3>
+      <p class="text-xs text-brand-muted leading-relaxed">Dedicated educators committed to guiding student success at every level.</p>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="bg-white p-5 sm:p-6 rounded-none sm:rounded-2xl shadow-none sm:shadow-md border-b sm:border border-slate-100 text-center hover:-translate-y-1.5 hover:shadow-xl hover:border-brand-sky/40 transition-all duration-300 group" data-aos="fade-up" data-aos-delay="300">
+      <div class="w-12 h-12 sm:w-14 sm:h-14 bg-brand-light text-brand-blue rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4 text-xl sm:text-2xl group-hover:bg-brand-blue group-hover:text-white transition-colors duration-300">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <h3 class="font-bold text-brand-dark text-sm sm:text-base mb-1.5 group-hover:text-brand-blue transition-colors">Safe Environment</h3>
+      <p class="text-xs text-brand-muted leading-relaxed">We provide a secure, modern, and nurturing campus environment for all.</p>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="bg-white p-5 sm:p-6 rounded-none sm:rounded-2xl shadow-none sm:shadow-md border-b sm:border border-slate-100 text-center hover:-translate-y-1.5 hover:shadow-xl hover:border-brand-sky/40 transition-all duration-300 group" data-aos="fade-up" data-aos-delay="400">
+      <div class="w-12 h-12 sm:w-14 sm:h-14 bg-brand-light text-brand-blue rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4 text-xl sm:text-2xl group-hover:bg-brand-blue group-hover:text-white transition-colors duration-300">
+        <i class="fa-solid fa-trophy"></i>
+      </div>
+      <h3 class="font-bold text-brand-dark text-sm sm:text-base mb-1.5 group-hover:text-brand-blue transition-colors">Holistic Development</h3>
+      <p class="text-xs text-brand-muted leading-relaxed">We nurture talents across academics, sports, arts, and leadership.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= UPCOMING EVENTS SECTION ================= -->
+<section id="events" class="py-12 sm:py-20 bg-slate-50/60 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="text-center px-4 sm:px-0 mb-10 sm:mb-14" data-aos="fade-up">
+      <h2 class="text-2xl sm:text-4xl font-black text-brand-dark tracking-tight uppercase">
+        Our Upcoming Events
+      </h2>
+      <p class="text-xs sm:text-sm text-brand-muted mt-2 max-w-xl mx-auto leading-relaxed">
+        Get updated about our upcoming events both internally and externally.
+      </p>
+      <!-- Red Accent Divider Line -->
+      <div class="w-12 h-1 bg-red-600 mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <!-- Events Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 sm:gap-6 lg:gap-8">
+      
+      <!-- Event Card 1 -->
+      <div class="bg-slate-100/70 hover:bg-white rounded-none sm:rounded-2xl overflow-hidden border-b sm:border border-slate-200/80 shadow-none sm:shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between" data-aos="fade-up" data-aos-delay="100">
+        <div>
+          <!-- Event Poster Banner -->
+          <div class="relative w-full h-48 sm:h-52 overflow-hidden bg-slate-200">
+            <img 
+              src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" 
+              alt="Star League Grand Finale" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+
+          <!-- Card Content Body -->
+          <div class="p-5 sm:p-6 space-y-3">
+            <!-- Event Date -->
+            <div class="flex items-center gap-2 text-red-600 font-medium text-xs">
+              <i class="fa-regular fa-calendar text-xs"></i>
+              <span>2026-06-11</span>
+            </div>
+
+            <!-- Event Title -->
+            <h3 class="font-black text-brand-dark text-base sm:text-lg uppercase group-hover:text-brand-blue transition-colors leading-snug">
+              STAR LEAGUE GRAND FINALE
+            </h3>
+
+            <!-- Meta Info: Time & Location -->
+            <div class="space-y-1.5 pt-1 text-xs text-brand-muted">
+              <div class="flex items-center gap-2">
+                <i class="fa-regular fa-clock w-3.5 text-center text-slate-400"></i>
+                <span>11:00 - 16:00</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-location-dot w-3.5 text-center text-slate-400 mt-0.5"></i>
+                <span>Command Secondary School, Ajasa, Command.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event Card 2 -->
+      <div class="bg-slate-100/70 hover:bg-white rounded-none sm:rounded-2xl overflow-hidden border-b sm:border border-slate-200/80 shadow-none sm:shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between" data-aos="fade-up" data-aos-delay="200">
+        <div>
+          <!-- Event Poster Banner -->
+          <div class="relative w-full h-48 sm:h-52 overflow-hidden bg-slate-200">
+            <img 
+              src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80" 
+              alt="Continuous Assessment 1" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+
+          <!-- Card Content Body -->
+          <div class="p-5 sm:p-6 space-y-3">
+            <!-- Event Date -->
+            <div class="flex items-center gap-2 text-red-600 font-medium text-xs">
+              <i class="fa-regular fa-calendar text-xs"></i>
+              <span>2026-10-06</span>
+            </div>
+
+            <!-- Event Title -->
+            <h3 class="font-black text-brand-dark text-base sm:text-lg uppercase group-hover:text-brand-blue transition-colors leading-snug">
+              Continuous Assessment 1
+            </h3>
+
+            <!-- Meta Info: Time & Location -->
+            <div class="space-y-1.5 pt-1 text-xs text-brand-muted">
+              <div class="flex items-center gap-2">
+                <i class="fa-regular fa-clock w-3.5 text-center text-slate-400"></i>
+                <span>09:00 - 14:00</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fa-solid fa-location-dot w-3.5 text-center text-slate-400"></i>
+                <span>Various Campuses</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event Card 3 -->
+      <div class="bg-slate-100/70 hover:bg-white rounded-none sm:rounded-2xl overflow-hidden border-b sm:border border-slate-200/80 shadow-none sm:shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between" data-aos="fade-up" data-aos-delay="300">
+        <div>
+          <!-- Event Poster Banner -->
+          <div class="relative w-full h-48 sm:h-52 overflow-hidden bg-slate-200">
+            <img 
+              src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80" 
+              alt="Inter-House Athletics" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+
+          <!-- Card Content Body -->
+          <div class="p-5 sm:p-6 space-y-3">
+            <!-- Event Date -->
+            <div class="flex items-center gap-2 text-red-600 font-medium text-xs">
+              <i class="fa-regular fa-calendar text-xs"></i>
+              <span>2026-11-20</span>
+            </div>
+
+            <!-- Event Title -->
+            <h3 class="font-black text-brand-dark text-base sm:text-lg uppercase group-hover:text-brand-blue transition-colors leading-snug">
+              ANNUAL SPORTS & PRIZE DAY
+            </h3>
+
+            <!-- Meta Info: Time & Location -->
+            <div class="space-y-1.5 pt-1 text-xs text-brand-muted">
+              <div class="flex items-center gap-2">
+                <i class="fa-regular fa-clock w-3.5 text-center text-slate-400"></i>
+                <span>10:00 - 15:30</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i class="fa-solid fa-location-dot w-3.5 text-center text-slate-400 mt-0.5"></i>
+                <span>Main Campus Sports Complex</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANNOUNCEMENTS & EVENTS SECTION ================= -->
+<section id="news" class="max-w-7xl mx-auto px-0 sm:px-6 lg:px-8 mb-0 sm:mb-20">
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-0 sm:gap-8">
+    
+    <!-- Latest Announcements -->
+    <div class="bg-white p-5 sm:p-8 rounded-none sm:rounded-3xl shadow-none sm:shadow-md border-b sm:border border-slate-100" data-aos="fade-right">
+      <div class="flex items-center justify-between pb-4 sm:pb-6 border-b border-slate-100 mb-5 sm:mb-6">
+        <h3 class="font-extrabold text-brand-dark text-base sm:text-lg flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-brand-light text-brand-blue flex items-center justify-center text-xs sm:text-sm">
+            <i class="fa-solid fa-bullhorn"></i>
+          </span>
+          Latest Announcements
+        </h3>
+        <a href="#" class="text-brand-blue text-xs font-bold hover:underline flex items-center gap-1">
+          View All <i class="fa-solid fa-chevron-right text-[9px]"></i>
+        </a>
+      </div>
+
+      <div class="space-y-4 sm:space-y-6">
+        <!-- Item 1 -->
+        <div class="flex gap-3.5 sm:gap-4 items-start group cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition-colors">
+          <div class="bg-brand-light text-brand-blue rounded-xl px-3 py-2 text-center min-w-[50px] sm:min-w-[55px] group-hover:bg-brand-blue group-hover:text-white transition-colors">
+            <span class="block text-[9px] sm:text-[10px] uppercase font-black tracking-wider">JUN</span>
+            <span class="block text-base sm:text-lg font-black leading-none">02</span>
+          </div>
+          <div>
+            <h4 class="font-bold text-xs sm:text-sm text-brand-dark group-hover:text-brand-blue transition-colors">Resumption for 3rd Term</h4>
+            <p class="text-xs text-brand-muted mt-0.5 leading-relaxed">School resumes on Monday, 3rd June 2024. All students are expected to be on campus by 7:30am.</p>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="flex gap-3.5 sm:gap-4 items-start group cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition-colors">
+          <div class="bg-brand-light text-brand-blue rounded-xl px-3 py-2 text-center min-w-[50px] sm:min-w-[55px] group-hover:bg-brand-blue group-hover:text-white transition-colors">
+            <span class="block text-[9px] sm:text-[10px] uppercase font-black tracking-wider">MAY</span>
+            <span class="block text-base sm:text-lg font-black leading-none">28</span>
+          </div>
+          <div>
+            <h4 class="font-bold text-xs sm:text-sm text-brand-dark group-hover:text-brand-blue transition-colors">Parents' Teachers Meeting</h4>
+            <p class="text-xs text-brand-muted mt-0.5 leading-relaxed">Our next PTM holds on Saturday, 1st June 2024. Time: 10:00am prompt.</p>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="flex gap-3.5 sm:gap-4 items-start group cursor-pointer p-2 rounded-xl hover:bg-slate-50 transition-colors">
+          <div class="bg-brand-light text-brand-blue rounded-xl px-3 py-2 text-center min-w-[50px] sm:min-w-[55px] group-hover:bg-brand-blue group-hover:text-white transition-colors">
+            <span class="block text-[9px] sm:text-[10px] uppercase font-black tracking-wider">MAY</span>
+            <span class="block text-base sm:text-lg font-black leading-none">20</span>
+          </div>
+          <div>
+            <h4 class="font-bold text-xs sm:text-sm text-brand-dark group-hover:text-brand-blue transition-colors">Inter-House Sports Coming Up</h4>
+            <p class="text-xs text-brand-muted mt-0.5 leading-relaxed">Get ready for our annual Inter-House Sports Competition on 15th June 2024!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming Events -->
+    <!-- <div class="bg-white p-5 sm:p-8 rounded-none sm:rounded-3xl shadow-none sm:shadow-md border-b sm:border border-slate-100" data-aos="fade-left">
+      <div class="flex items-center justify-between pb-4 sm:pb-6 border-b border-slate-100 mb-5 sm:mb-6">
+        <h3 class="font-extrabold text-brand-dark text-base sm:text-lg flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-amber-50 text-brand-amber flex items-center justify-center text-xs sm:text-sm">
+            <i class="fa-regular fa-calendar-days"></i>
+          </span>
+          Upcoming Events
+        </h3> -->
+        <!-- <a href="#" class="text-brand-blue text-xs font-bold hover:underline flex items-center gap-1"> -->
+          <!-- View Calendar <i class="fa-solid fa-chevron-right text-[9px]"></i> -->
+        <!-- </a>
+      </div>
+
+      <div class="space-y-3 sm:space-y-4"> -->
+        <!-- Event 1 -->
+        <!-- <div class="flex gap-3.5 sm:gap-4 items-center p-2 rounded-xl hover:bg-slate-50 transition-colors">
+          <div class="bg-brand-amber text-white rounded-xl px-3 py-2 text-center min-w-[50px] sm:min-w-[55px] shadow-md shadow-amber-500/20">
+            <span class="block text-[9px] sm:text-[10px] uppercase font-black tracking-wider">JUN</span>
+            <span class="block text-base sm:text-lg font-black leading-none">03</span>
+          </div>
+          <div>
+            <h4 class="font-bold text-xs sm:text-sm text-brand-dark">3rd Term Resumes</h4>
+            <p class="text-xs text-brand-muted mt-0.5">Mon, 3rd June 2024</p>
+          </div>
+        </div> -->
+
+        <!-- Event 2 -->
+        <!-- <div class="flex gap-3.5 sm:gap-4 items-center p-2 rounded-xl hover:bg-slate-50 transition-colors">
+          <div class="bg-brand-amber text-white rounded-xl px-3 py-2 text-center min-w-[50px] sm:min-w-[55px] shadow-md shadow-amber-500/20">
+            <span class="block text-[9px] sm:text-[10px] uppercase font-black tracking-wider">JUN</span>
+            <span class="block text-base sm:text-lg font-black leading-none">15</span>
+          </div>
+          <div>
+            <h4 class="font-bold text-xs sm:text-sm text-brand-dark">Inter-House Sports</h4>
+            <p class="text-xs text-brand-muted mt-0.5">Sat, 15th June 2024</p>
+          </div>
+        </div> -->
+
+        <!-- Event 3 -->
+        <!-- <div class="flex gap-3.5 sm:gap-4 items-center p-2 rounded-xl hover:bg-slate-50 transition-colors">
+          <div class="bg-brand-amber text-white rounded-xl px-3 py-2 text-center min-w-[50px] sm:min-w-[55px] shadow-md shadow-amber-500/20">
+            <span class="block text-[9px] sm:text-[10px] uppercase font-black tracking-wider">JUN</span>
+            <span class="block text-base sm:text-lg font-black leading-none">21</span>
+          </div>
+          <div>
+            <h4 class="font-bold text-xs sm:text-sm text-brand-dark">Mid-Term Break</h4>
+            <p class="text-xs text-brand-muted mt-0.5">Fri, 21st June 2024</p>
+          </div>
+        </div> -->
+
+        <!-- Event 4 -->
+        <!-- <div class="flex gap-3.5 sm:gap-4 items-center p-2 rounded-xl hover:bg-slate-50 transition-colors">
+          <div class="bg-brand-amber text-white rounded-xl px-3 py-2 text-center min-w-[50px] sm:min-w-[55px] shadow-md shadow-amber-500/20">
+            <span class="block text-[9px] sm:text-[10px] uppercase font-black tracking-wider">JUL</span>
+            <span class="block text-base sm:text-lg font-black leading-none">05</span>
+          </div>
+          <div>
+            <h4 class="font-bold text-xs sm:text-sm text-brand-dark">Speech & Prize Giving Day</h4>
+            <p class="text-xs text-brand-muted mt-0.5">Fri, 5th July 2024</p>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+  </div>
+</section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer id="contact" class="bg-whitee border-t border-slate-200 mt-auto pt-12 sm:pt-16 text-xs text-brand-mutedd" style="background-color: #E0F2FE;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-10 sm:mb-12">
+      
+      <!-- Column 1: Info -->
+      <div class="sm:col-span-2 lg:col-span-1 space-y-3.5">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 border-2 border-brand-blue rounded-full flex items-center justify-center text-brand-blue font-bold text-xs">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="font-black text-sm text-brand-blue tracking-tight">FIPERE ACADEMY</span>
+        </div>
+        <p class="leading-relaxed">Fipere Academy is committed to raising a new generation of leaders who will make a positive impact globally.</p>
+        <div class="flex gap-2 text-brand-blue text-sm pt-1">
+          <a href="#" class="w-8 h-8 bg-brand-light/80 hover:bg-brand-blue hover:text-white rounded-full flex items-center justify-center transition-all hover:-translate-y-1"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="w-8 h-8 bg-brand-light/80 hover:bg-brand-blue hover:text-white rounded-full flex items-center justify-center transition-all hover:-translate-y-1"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="w-8 h-8 bg-brand-light/80 hover:bg-brand-blue hover:text-white rounded-full flex items-center justify-center transition-all hover:-translate-y-1"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="w-8 h-8 bg-brand-light/80 hover:bg-brand-blue hover:text-white rounded-full flex items-center justify-center transition-all hover:-translate-y-1"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div>
+        <h4 class="font-bold text-brand-dark text-xs sm:text-sm mb-3 sm:mb-4">Quick Links</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-brand-blue transition-colors">› About Us</a></li>
+          <li><a href="#" class="hover:text-brand-blue transition-colors">› Academics</a></li>
+          <li><a href="#" class="hover:text-brand-blue transition-colors">› Admissions</a></li>
+          <li><a href="#" class="hover:text-brand-blue transition-colors">› Student Portal</a></li>
+          <li><a href="#" class="hover:text-brand-blue transition-colors">› News & Events</a></li>
+          <li><a href="#" class="hover:text-brand-blue transition-colors">› Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Academics -->
+      <div>
+        <h4 class="font-bold text-brand-dark text-xs sm:text-sm mb-3 sm:mb-4">Academics</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-brand-blue transition-colors">› JSS 1 - 3</a></li>
+          <li><a href="#" class="hover:text-brand-blue transition-colors">› SSS 1 - 3</a></li>
+          <li><a href="#" class="hover:text-brand-blue transition-colors">› Curriculum</a></li>
+          <li><a href="#" class="hover:text-brand-blue transition-colors">› Clubs & Societies</a></li>
+          <li><a href="#" class="hover:text-brand-blue transition-colors">› Library</a></li>
+          <li><a href="#" class="hover:text-brand-blue transition-colors">› E-Learning</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact Us -->
+      <div class="space-y-2.5">
+        <h4 class="font-bold text-brand-dark text-xs sm:text-sm mb-3 sm:mb-4">Contact Us</h4>
+        <p class="flex items-start gap-2.5">
+          <i class="fa-solid fa-location-dot text-brand-blue mt-0.5"></i>
+          <span>123 Education Drive,<br />Yenagoa, Bayelsa State, Nigeria.</span>
+        </p>
+        <p class="flex items-center gap-2.5">
+          <i class="fa-solid fa-phone text-brand-blue"></i>
+          <span>+234 801 234 5678</span>
+        </p>
+        <p class="flex items-center gap-2.5">
+          <i class="fa-regular fa-envelope text-brand-blue"></i>
+          <span>info@fipereacademy.edu.ng</span>
+        </p>
+        <p class="flex items-center gap-2.5">
+          <i class="fa-solid fa-globe text-brand-blue"></i>
+          <span>www.fipereacademy.edu.ng</span>
+        </p>
+      </div>
+
+      <!-- Column 5: Newsletter -->
+      <div class="sm:col-span-2 lg:col-span-1">
+        <h4 class="font-bold text-brand-dark text-xs sm:text-sm mb-3 sm:mb-4">Newsletter</h4>
+        <p class="mb-3 leading-relaxed">Subscribe to our newsletter for the latest updates and campus news.</p>
+        <form id="newsletter-form" class="space-y-2">
+          <input 
+            type="email" 
+            required
+            placeholder="Your email address" 
+            class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-brand-blue text-xs transition-colors"
+          />
+          <button type="submit" class="w-full bg-brand-blue text-white font-semibold py-2.5 rounded-xl hover:bg-sky-700 shadow-md shadow-brand-blue/20 transition-all active:scale-95">
+            Subscribe
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Bottom Copyright -->
+    <div class="bg-brand-blue text-white py-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-[10px] sm:text-[11px] text-center sm:text-left">
+        <span>© 2026 Fipere Academy. All Rights Reserved.</span>
+        <div class="flex gap-3 sm:gap-4">
+          <a href="#" class="hover:underline">Privacy Policy</a>
+          <span>|</span>
+          <a href="#" class="hover:underline">Terms of Use</a>
+          <span>|</span>
+          <a href="#" class="hover:underline">Cookies Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= APPLICATION MODAL ================= -->
+  <div id="apply-modal" class="fixed inset-0 bg-brand-dark/50 backdrop-blur-sm z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300 p-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative transform scale-95 transition-transform duration-300" id="modal-card">
+      <button onclick="closeApplyModal()" class="absolute top-4 sm:top-5 right-4 sm:right-5 text-slate-400 hover:text-slate-600">
+        <i class="fa-solid fa-xmark text-lg sm:text-xl"></i>
+      </button>
+      <h3 class="font-black text-lg sm:text-xl text-brand-dark mb-1">Apply to Fipere Academy</h3>
+      <p class="text-xs text-brand-muted mb-5">Start your child's journey toward academic excellence.</p>
+      
+      <form class="space-y-3.5" onsubmit="event.preventDefault(); alert('Application Submitted!'); closeApplyModal();">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Student's Full Name</label>
+          <input type="text" required class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs focus:border-brand-blue focus:outline-none" placeholder="e.g. John Doe">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Parent's Email</label>
+          <input type="email" required class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs focus:border-brand-blue focus:outline-none" placeholder="name@example.com">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Target Class</label>
+          <select class="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-xs focus:border-brand-blue focus:outline-none">
+            <option>JSS 1</option>
+            <option>JSS 2</option>
+            <option>SSS 1</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-brand-blue text-white font-bold py-2.5 sm:py-3 rounded-xl hover:bg-sky-700 transition-colors shadow-lg shadow-brand-blue/30 text-xs mt-2">
+          Submit Application
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    // Initialize AOS Animations
+    AOS.init({
+      once: true,
+      duration: 800,
+      offset: 80
+    });
+
+    // Dynamic Header Scroll Effects
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        header.classList.remove('bg-white/40');
+        header.classList.add('bg-white/80', 'shadow-xl', 'shadow-slate-900/10');
+      } else {
+        header.classList.remove('bg-white/80', 'shadow-xl', 'shadow-slate-900/10');
+        header.classList.add('bg-white/40');
+      }
+    });
+
+    // Mobile Navigation Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Modal Control Logic
+    const modal = document.getElementById('apply-modal');
+    const modalCard = document.getElementById('modal-card');
+
+    function openApplyModal() {
+      modal.classList.remove('hidden');
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        modalCard.classList.remove('scale-95');
+      }, 10);
+    }
+
+    function closeApplyModal() {
+      modal.classList.add('opacity-0');
+      modalCard.classList.add('scale-95');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
